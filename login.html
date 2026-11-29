@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Entrar | Nina Nails</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23933F54'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <main class="auth">
+    <div class="auth__box">
+      <a class="logo" href="index.html">Nina <span>Nails</span></a>
+      <p class="auth__sub">Acesso ao painel</p>
+      <div id="auth-msg" role="alert"></div>
+      <form id="login-form" class="form" novalidate>
+        <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn--primary" type="submit">Entrar</button>
+        <button class="linkbtn" type="button" id="forgot-btn">Esqueci minha senha</button>
+      </form>
+      <form id="newpass-form" class="form" novalidate hidden>
+        <div class="field"><label for="newpass">Nova senha</label><input id="newpass" type="password" minlength="8" autocomplete="new-password" required><p class="hint">Mínimo de 8 caracteres.</p></div>
+        <button class="btn btn--primary" type="submit">Salvar nova senha</button>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

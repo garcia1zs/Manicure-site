@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nina Nails | Manicure e nail design em Rio Grande da Serra - SP</title>
+  <meta name="description" content="Nina Nails: manicure, alongamento de unhas, nail art e SPA dos pés em Rio Grande da Serra - SP. Avaliação 5,0 no Google. Agende seu horário online.">
+  <meta name="theme-color" content="#FBF8F4">
+  <!-- Ao publicar, adicione <link rel="canonical" href="https://SEU-DOMINIO/"> e og:url / og:image reais. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Nina Nails | Manicure em Rio Grande da Serra">
+  <meta property="og:description" content="Beleza nos detalhes. Cuidado em cada toque. Agende online.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23933F54'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-style='italic'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NailSalon",
+    "name": "Nina Nails",
+    "telephone": "+5511990028070",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Dom Pedro I, 875 - Centro",
+      "addressLocality": "Rio Grande da Serra",
+      "addressRegion": "SP",
+      "postalCode": "09450-000",
+      "addressCountry": "BR"
+    },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "24", "bestRating": "5" }
+  }
+  </script>
+</head>
+<body>
+  <noscript><p class="noscript">Este site precisa de JavaScript para exibir serviços, galeria e agendamento. Fale com a Nina pelo WhatsApp: (11) 99002-8070.</p></noscript>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="Nina Nails, início">Nina <span>Nails</span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"></button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+        <a href="#agendamento" class="btn btn--primary btn--sm">Agendar horário</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1>Beleza nos detalhes. Cuidado em cada toque.</h1>
+          <p class="hero__lead">Realce sua beleza com unhas feitas com carinho, delicadeza e atenção a cada detalhe.</p>
+          <div class="hero__cta">
+            <a href="#agendamento" class="btn btn--primary">Agendar meu horário</a>
+            <a href="#servicos" class="btn btn--ghost">Conhecer serviços</a>
+          </div>
+          <div class="trust" id="hero-trust"></div>
+        </div>
+        <div class="arch" id="hero-image"></div>
+      </div>
+    </section>
+
+    <section class="section section--blush" id="servicos">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Serviços</h2>
+          <p>Escolha o cuidado ideal para você e reserve seu horário online.</p>
+        </div>
+        <div class="services" id="services-list" aria-live="polite"><p class="loading">Carregando serviços…</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Galeria de trabalhos</h2>
+          <p>Alguns dos trabalhos feitos pela Nina.</p>
+        </div>
+        <div class="filters" id="gallery-filters" role="group" aria-label="Filtrar por categoria"></div>
+        <div class="gallery" id="gallery-grid"><p class="loading">Carregando galeria…</p></div>
+      </div>
+    </section>
+
+    <section class="section section--blush" id="sobre">
+      <div class="container about">
+        <div id="about-image"></div>
+        <div class="reveal">
+          <h2>Sobre a Nina</h2>
+          <p class="about__text" id="about-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="avaliacoes">
+      <div class="container">
+        <div class="section-head reveal"><h2>Avaliações</h2></div>
+        <div class="rating" id="rating"></div>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </section>
+
+    <section class="section section--blush" id="agendamento">
+      <div class="container">
+        <div class="section-head reveal" style="margin-inline:auto;text-align:center">
+          <h2>Agende seu horário</h2>
+          <p>Envie sua solicitação em poucos passos. A Nina confirma a disponibilidade com você.</p>
+        </div>
+        <div class="booking" id="booking"><p class="loading">Carregando agendamento…</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container contact">
+        <div>
+          <h2>Contato e localização</h2>
+          <div class="contact__list" id="contact-list"></div>
+        </div>
+        <iframe class="map" id="map" title="Mapa com a localização da Nina Nails" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#inicio" class="logo">Nina <span>Nails</span></a>
+        <p style="margin-top:1rem;max-width:22rem">Manicure e serviços de estética para unhas em Rio Grande da Serra.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li><li><a href="#galeria">Galeria</a></li>
+          <li><a href="#sobre">Sobre</a></li><li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#agendamento">Agendar horário</a></li>
+        </ul>
+      </div>
+      <div id="footer-contact"></div>
+    </div>
+    <div class="container footer__bottom">© <span id="year"></span> Nina Nails. Todos os direitos reservados.</div>
+  </footer>
+
+  <a class="wa-float" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" hidden></a>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagens">
+    <button class="lightbox__btn lightbox__close" aria-label="Fechar"></button>
+    <button class="lightbox__btn lightbox__prev" aria-label="Foto anterior"></button>
+    <img alt="">
+    <button class="lightbox__btn lightbox__next" aria-label="Próxima foto"></button>
+    <div class="lightbox__cap"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
