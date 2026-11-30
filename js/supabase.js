@@ -15,4 +15,4 @@ export const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 // Chave PÚBLICA do site no Cloudflare Turnstile (a chave SECRETA fica só no Supabase, nunca aqui).
 // Para testes locais use a chave de teste da Cloudflare: 1x00000000000000000000AA
 export const TURNSTILE_SITE_KEY = '0x4AAAAAAGY5vEy1q9JlW3xQ';
-export const captchaConfigured = !TURNSTILE_SITE_KEY.includes('SUA-SITE-KEY');
+export const captchaConfigured = /^[0-3]x[A-Za-z0-9_-]{10,}$/.test(TURNSTILE_SITE_KEY);
