@@ -122,7 +122,7 @@ function loadTurnstile() {
   tsPromise ||= new Promise((res, rej) => {
     const el = document.createElement('script');
     el.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    el.async = true; el.onload = res; el.onerror = rej; document.head.append(el);
+    el.async = true; el.onload = res; el.onerror = () => { tsPromise = null; rej(new Error('o script da Cloudflare foi bloqueado ou não carregou (veja o Console)')); }; document.head.append(el);
   });
   return tsPromise;
 }
@@ -136,7 +136,7 @@ async function mountCaptcha(box, sendBtn) {
       'expired-callback': () => { st.captcha = ''; sendBtn.disabled = true; },
       'error-callback': () => { st.captcha = ''; sendBtn.disabled = true; },
     });
-  } catch { box.replaceChildren(h('p', { class: 'alert alert--err' }, 'Não foi possível carregar a verificação de segurança. Recarregue a página.')); }
+  } catch (e) { console.error('Turnstile:', e); box.replaceChildren(h('p', { class: 'alert alert--err' }, `Não foi possível carregar a verificação de segurança. Motivo: ${(e && e.message) || 'erro desconhecido'}`)); }
 }
 
 function stepReview() {
