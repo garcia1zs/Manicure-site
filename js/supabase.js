@@ -11,3 +11,8 @@ export const configured = !SUPABASE_URL.includes('SEU-PROJETO') && !SUPABASE_ANO
 export const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
 });
+
+// Chave PÚBLICA do site no Cloudflare Turnstile (a chave SECRETA fica só no Supabase, nunca aqui).
+// Para testes locais use a chave de teste da Cloudflare: 1x00000000000000000000AA
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGY5vEy1q9JlW3xQ';
+export const captchaConfigured = !TURNSTILE_SITE_KEY.includes('0x4AAAAAAGY5vEy1q9JlW3xQ');

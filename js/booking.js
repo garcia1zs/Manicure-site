@@ -1,5 +1,5 @@
 // Fluxo de agendamento em 5 etapas. A disponibilidade e o registro são feitos por RPC no banco.
-import { sb } from './supabase.js';
+import { sb, TURNSTILE_SITE_KEY, captchaConfigured } from './supabase.js';
 import { h, clear, $, brl, duration, dateBR, timeHM, pad, isoDate, errMsg, maskPhone, onlyDigits, waLink } from './util.js';
 import { icon } from './icons.js';
 
@@ -10,7 +10,7 @@ const now = new Date();
 const st = {
   step: 1, service: null, date: null, time: null, name: '', phone: '', notes: '',
   month: new Date(now.getFullYear(), now.getMonth(), 1), dates: new Set(), slots: [],
-  loading: false, error: '', result: null, sending: false,
+  loading: false, error: '', result: null, sending: false, captcha: '',
 };
 
 export function initBooking(list, s) { services = list; settings = s; root = $('#booking'); render(); }
@@ -116,31 +116,61 @@ function stepData() {
   return h('div', {}, h('h3', {}, 'Seus dados'), form);
 }
 
+let tsPromise;
+function loadTurnstile() {
+  if (window.turnstile) return Promise.resolve();
+  tsPromise ||= new Promise((res, rej) => {
+    const el = document.createElement('script');
+    el.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    el.async = true; el.onload = res; el.onerror = rej; document.head.append(el);
+  });
+  return tsPromise;
+}
+async function mountCaptcha(box, sendBtn) {
+  try {
+    await loadTurnstile(); await new Promise((r) => setTimeout(r, 0));
+    if (!box.isConnected) return;
+    window.turnstile.render(box, {
+      sitekey: TURNSTILE_SITE_KEY, language: 'pt-br',
+      callback: (t) => { st.captcha = t; sendBtn.disabled = false; },
+      'expired-callback': () => { st.captcha = ''; sendBtn.disabled = true; },
+      'error-callback': () => { st.captcha = ''; sendBtn.disabled = true; },
+    });
+  } catch { box.replaceChildren(h('p', { class: 'alert alert--err' }, 'Não foi possível carregar a verificação de segurança. Recarregue a página.')); }
+}
+
 function stepReview() {
   const rows = [['Serviço', st.service.name], ['Data', dateBR(st.date)], ['Horário', st.time], ['Nome', st.name], ['Telefone', st.phone]];
   if (st.notes) rows.push(['Observações', st.notes]);
   const dl = h('dl', { class: 'summary' }); rows.forEach(([k, v]) => dl.append(h('div', {}, h('dt', {}, k), h('dd', {}, v))));
   const hp = h('input', { class: 'hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', name: 'website' }); // isca anti-robô
-  const send = h('button', { class: 'btn btn--primary', disabled: st.sending, onclick: () => submit(hp.value) }, st.sending ? 'Enviando…' : 'Solicitar agendamento');
+  const send = h('button', { class: 'btn btn--primary', disabled: true, onclick: () => submit(hp.value) }, st.sending ? 'Enviando…' : 'Solicitar agendamento');
+  const cap = h('div', { class: 'captcha' });
+  if (captchaConfigured && !st.sending) { st.captcha = ''; mountCaptcha(cap, send); }
+  else if (!captchaConfigured) cap.append(h('p', { class: 'alert alert--err' }, 'Verificação de segurança não configurada (veja js/supabase.js).'));
   return h('div', {}, h('h3', {}, 'Revise sua solicitação'), dl, hp,
-    h('p', { class: 'alert alert--info' }, 'Esta é uma solicitação. O horário só fica confirmado depois que a Nina aprovar.'),
+    h('p', { class: 'alert alert--info' }, 'Esta é uma solicitação. O horário só fica confirmado depois que a Nina aprovar.'), cap,
     h('div', { class: 'actions' }, h('button', { class: 'btn btn--ghost btn--sm', onclick: () => go(4) }, 'Voltar'), send));
 }
 
 async function submit(trap) {
   if (trap) { st.result = { fake: true }; return render(); }
+  const token = st.captcha; st.captcha = '';
+  if (!token) { st.error = errMsg({ message: 'CAPTCHA_FAILED' }); return render(); }
   st.sending = true; st.error = ''; render();
-  const { data, error } = await sb.rpc('create_appointment_request', {
-    p_service_id: st.service.id, p_date: st.date, p_start: st.time,
-    p_name: st.name, p_phone: st.phone, p_notes: st.notes || null,
-  });
+  // A criação passa pela Edge Function, que valida o CAPTCHA no servidor.
+  const { data, error } = await sb.functions.invoke('create-appointment', { body: {
+    service_id: st.service.id, date: st.date, start_time: st.time,
+    name: st.name, phone: st.phone, notes: st.notes || null, token,
+  } });
   st.sending = false;
-  if (error) {
-    st.error = errMsg(error);
-    if ((error.message || '').includes('SLOT_UNAVAILABLE')) { st.step = 3; return loadSlots(); }
+  if (error || !data || data.ok !== true) {
+    const code = data && data.error;
+    st.error = errMsg({ message: code || '' });
+    if (code === 'SLOT_UNAVAILABLE') { st.step = 3; return loadSlots(); }
     return render();
   }
-  st.result = { id: data.id, service: st.service.name, date: st.date, time: st.time, name: st.name };
+  st.result = { id: data.data?.id, service: st.service.name, date: st.date, time: st.time, name: st.name };
   const wa = onlyDigits(settings.whatsapp);
   if (wa) try { window.open(waLink(wa, waText()), '_blank', 'noopener'); } catch { /* o botão abaixo é o plano B */ }
   render(); root.scrollIntoView({ behavior: 'smooth', block: 'start' });
