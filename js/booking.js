@@ -147,7 +147,7 @@ function stepReview() {
   const send = h('button', { class: 'btn btn--primary', disabled: true, onclick: () => submit(hp.value) }, st.sending ? 'Enviando…' : 'Solicitar agendamento');
   const cap = h('div', { class: 'captcha' });
   if (captchaConfigured && !st.sending) { st.captcha = ''; mountCaptcha(cap, send); }
-  else if (!captchaConfigured) cap.append(h('p', { class: 'alert alert--err' }, 'Verificação de segurança não configurada (veja js/supabase.js).'));
+  else if (!captchaConfigured) cap.append(h('p', { class: 'alert alert--err' }, `Verificação de segurança não configurada. Chave lida pelo site: "${String(TURNSTILE_SITE_KEY).slice(0, 8)}…" (veja js/supabase.js).`));
   return h('div', {}, h('h3', {}, 'Revise sua solicitação'), dl, hp,
     h('p', { class: 'alert alert--info' }, 'Esta é uma solicitação. O horário só fica confirmado depois que a Nina aprovar.'), cap,
     h('div', { class: 'actions' }, h('button', { class: 'btn btn--ghost btn--sm', onclick: () => go(4) }, 'Voltar'), send));
